@@ -4,6 +4,33 @@
 
 ---
 
+### Installation via le dépôt APT officiel (Debian)
+
+```bash
+# 1. Installer les prérequis et télécharger la clé GPG officielle de Docker
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL [https://download.docker.com/linux/debian/gpg](https://download.docker.com/linux/debian/gpg) -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# 2. Ajouter le dépôt APT officiel de Docker aux sources du système
+echo \
+  "deb [arch=\$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] [https://download.docker.com/linux/debian](https://download.docker.com/linux/debian) \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# 3. Installer Docker Engine, CLI, containerd et les plugins Buildx / Compose
+sudo apt update
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# 4. Autoriser l'utilisateur courant à exécuter Docker sans sudo (reconnexion requise)
+sudo usermod -aG docker \$USER
+
+```
+
+
+
 ## 1. Informations et état du système
 
 | Commande | Description |
